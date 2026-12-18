@@ -62,6 +62,11 @@ buildscript {
                     io.spine.dependency.kotlinx.AtomicFu.lib,
                     io.spine.dependency.build.Dokka.BasePlugin.lib,
                     io.spine.dependency.local.Base.lib,
+
+                    // Gradle pins `org.jetbrains:annotations` on a build script classpath
+                    // to the version of its embedded Kotlin, while `kotlinx-coroutines`
+                    // requests a later one.
+                    "org.jetbrains:annotations:13.0",
                 )
             }
         }
