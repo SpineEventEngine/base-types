@@ -64,8 +64,9 @@ buildscript {
                     io.spine.dependency.local.Base.lib,
 
                     // Gradle pins `org.jetbrains:annotations` on a build script classpath
-                    // to the version of its embedded Kotlin, while `kotlinx-coroutines`
-                    // requests a later one.
+                    // to the version its embedded Kotlin uses (`strictly 13.0`), while
+                    // `kotlinx-coroutines` requests a later one. Forcing the pinned
+                    // version resolves the conflict.
                     "org.jetbrains:annotations:13.0",
                 )
             }
