@@ -41,6 +41,7 @@ import io.spine.gradle.publish.spinePublishing
 import io.spine.gradle.repo.standardToSpineSdk
 import io.spine.gradle.report.license.LicenseReporter
 import io.spine.gradle.report.pom.PomGenerator
+import io.spine.tools.core.jvm.gradle.coreJvmOptions
 
 buildscript {
     apply(from = "$projectDir/version.gradle.kts")
@@ -85,6 +86,10 @@ apply<BomsPlugin>()
 // Cannot use `id()` syntax for CoreJvm Compiler because it's not yet published to the Plugin Portal
 // and is added to the build classpath via the `buildScript` block above.
 apply(plugin = "io.spine.core-jvm")
+
+// This library provides data types only, so it is neither a client nor a server.
+// Discard the default `SERVER` kind, so that the plugin adds no CoreJvm library.
+coreJvmOptions.module.kind.unsetConvention()
 
 apply<IncrementGuard>()
 

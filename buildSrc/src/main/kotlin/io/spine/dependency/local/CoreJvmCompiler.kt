@@ -34,7 +34,7 @@ object CoreJvmCompiler {
     /**
      * The version used in the build classpath.
      */
-    const val dogfoodingVersion = "2.0.0-SNAPSHOT.132"
+    const val dogfoodingVersion = "2.0.0-M1"
 
     /**
      * The version to be used for integration tests.
